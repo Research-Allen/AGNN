@@ -1,8 +1,168 @@
-OptimalCrossTowerAGNNPure-NumPy implementation and experimental benchmark suite for OptimalCrossTowerAGNN — a constructive multi-tower adaptive growing neural network with subspace filtering, kernel-weighted Regional Residual Energy, discrete golden-section cardinality optimization, first-order cross-tower bridge synthesis, and joint accuracy/Macro-F1 pruning.Repository Structure.
-├── AGNN/          # Core OptimalCrossTowerAGNN architecture and baseline models
-├── Datasets/      # Benchmark datasets (Two Spirals 32D, Iris, Breast Cancer, Wine, UCI Digits)
-├── Examples/      # Quick-start and usage examples
-├── Experiments/   # Sensitivity, ablation, and compression-accuracy tradeoff scripts
-├── Paper/         # LaTeX and Word manuscript drafts, tables, and references
-└── Results/       # Saved benchmark and ablation outputs
-Key FeaturesInformative Subspace Filtering: Combines pairwise $1$-nearest-neighbor separability with multi-class Fisher discriminant ratios to filter uninformative or noisy dimensions prior to graph growth.Regional Residual Energy: Uses locality-sensitive hyperplane hashing and Gaussian spatial kernels over probability-gap residuals ($1 - p(y_i \mid x_i)$) to distinguish coherent error zones from isolated label noise and speed up convergence.Hybrid Golden-Section Cardinality Search: Selects compact input subsets for newly recruited local_dome and deep_axis units using exact evaluation for small candidate pools ($M \le 20$) and discrete golden-section search for larger pools ($M > 20$).Cross-Tower Bridges & Sensitivity Pruning: Synthesizes gradient-aligned inter-tower connections when multiple towers form and prunes weak internal and readout weights under accuracy, Macro-F1, and cross-entropy tolerances.Reproducing ExperimentsRun the main 5-dataset, 15-split benchmark from AGNN/ or Experiments/.Run the sensitivity and ablation scripts in Experiments/:Feature subspace dimensionality (max_axes) sensitivityCross-tower bridge ablationGrowth policy ablation (Regional Residual vs. Classic Local vs. Random)Residual error formulation study (Probability Gap vs. Margin vs. Cross-Entropy)Cardinality optimizer comparison (Hybrid Golden vs. Nelder-Mead Simplex, LP Simplex, OMP, and Exhaustive)Compression–accuracy tradeoff across max_units budgetsCitationIf you use this code or experimental setup in your research, please cite our manuscript on OptimalCrossTowerAGNN (Dias Nurmagambetov, Department of Mathematics, Prairie View A&M University).LicenseThis project is licensed under the MIT License — see the LICENSE file for details.
+# OptimalCrossTowerAGNN
+
+Pure NumPy implementation of **OptimalCrossTowerAGNN**, a constructive adaptive growing neural network that combines informative subspace filtering, Regional Residual Energy–guided growth, hybrid cardinality optimization, cross-tower bridge synthesis, and compression-aware pruning.
+
+---
+
+## Repository Structure
+
+```text
+OptimalCrossTowerAGNN/
+│
+├── AGNN/                # Core OptimalCrossTowerAGNN implementation
+├── Datasets/            # Benchmark datasets and dataset loaders
+├── Examples/            # Minimal reproducible examples
+├── Experiments/         # Ablation, sensitivity, and benchmark studies
+├── Results/             # Experimental outputs, figures, and tables
+├── README.md
+├── requirements.txt
+└── LICENSE
+```
+
+---
+
+## Key Contributions
+
+### 1. Informative Subspace Filtering
+
+A preprocessing stage that combines:
+
+- Pairwise 1-nearest-neighbor separability
+- Multi-class Fisher discriminant ratios
+
+to identify and retain discriminative dimensions while suppressing noisy or redundant features before network growth.
+
+### 2. Regional Residual Energy
+
+A locality-aware growth criterion based on:
+
+- Probability-gap residuals
+- Locality-sensitive hyperplane hashing
+- Gaussian spatial weighting
+
+which identifies coherent error regions rather than isolated misclassified samples, enabling more stable neuron recruitment and faster convergence.
+
+### 3. Hybrid Cardinality Optimization
+
+Input subsets for newly recruited units are selected using:
+
+- Exhaustive evaluation for small candidate pools (M ≤ 20)
+- Discrete golden-section search for larger candidate pools (M > 20)
+
+providing an efficient balance between computational cost and predictive performance.
+
+### 4. Cross-Tower Bridge Synthesis
+
+When multiple towers emerge, gradient-aligned bridge connections are synthesized to improve information exchange between independently grown structures.
+
+### 5. Compression-Aware Pruning
+
+Weak connections are removed using joint constraints on:
+
+- Accuracy
+- Macro-F1 score
+- Cross-entropy loss
+
+to reduce model complexity while preserving predictive performance.
+
+---
+
+## Benchmark Datasets
+
+Experiments were conducted on:
+
+- Iris
+- Wine
+- Breast Cancer Wisconsin
+- UCI Digits
+- Two Spirals (32-dimensional synthetic benchmark)
+
+---
+
+## Reproducing the Results
+
+### Main Benchmark
+
+Run the full benchmark suite:
+
+```bash
+python AGNN/AGNN.py
+```
+
+### Sensitivity Analysis
+
+```bash
+python Experiments/Sensitivity-to-max_axes.py
+```
+
+### Cross-Tower Bridge Ablation
+
+```bash
+python Experiments/Cross-Tower-Bridge-Ablation.py
+```
+
+### Growth Policy Ablation
+
+```bash
+python Experiments/Growth-Policy-Ablation.py
+```
+
+### Residual Function Study
+
+```bash
+python Experiments/Residual-Function-Study.py
+```
+
+### Cardinality Optimization Study
+
+```bash
+python Experiments/GoldenVSsimpleMethodVSoptim.py
+```
+
+### Compression–Accuracy Tradeoff
+
+```bash
+python Experiments/Compression-Accuracy-Tradeoff.py
+```
+
+---
+
+## Requirements
+
+- Python 3.10+
+- NumPy
+- SciPy
+- scikit-learn
+- pandas
+- matplotlib
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Citation
+
+If you use this code or experimental framework in academic work, please cite:
+
+Dias Nurmagambetov,
+Department of Mathematics,
+Prairie View A&M University.
+
+```bibtex
+@software{optimalcrosstoweragnn,
+  author = {Dias Nurmagambetov},
+  title = {OptimalCrossTowerAGNN},
+  year = {2026},
+  institution = {Prairie View A&M University}
+}
+```
+
+---
+
+## License
+
+Released under the MIT License.
