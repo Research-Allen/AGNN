@@ -1,0 +1,131 @@
+[OK] Completed dataset: Two Spirals (32D) (15 splits)
+[OK] Completed dataset: Iris (4D) (15 splits)
+[OK] Completed dataset: Breast Cancer (30D) (15 splits)
+[OK] Completed dataset: Wine (13D) (15 splits)
+[OK] Completed dataset: UCI Digits (64D) (15 splits)
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TABLE 1: PREDICTIVE PERFORMANCE & WILCOXON SIGNIFICANCE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{table*}[t]
+\centering
+\caption{Classification accuracy, Macro-F1, and paired Wilcoxon signed-rank significance across 15 stratified splits ($\text{Mean} \pm \text{Std}$).}
+\label{tab:benchmark_accuracy}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Dataset} & \textbf{Method} & \textbf{Test Accuracy} & \textbf{Macro-F1} & \textbf{W / T / L} & \textbf{Wilcoxon $p$-val} \\
+\midrule
+\multirow{4}{*}{\textbf{Two Spirals (32D)}} & \textbf{OptimalCrossTowerAGNN (Ours)} & \textbf{$0.8803 \pm 0.0993$} & $0.8794 \pm 0.1008$ & --- & --- \\
+ & Cascade-Correlation \cite{fahlman1990} & $0.5507 \pm 0.0300$ & $0.5496 \pm 0.0300$ & 15/0/0 & 0.0001$^{***}$ \\
+ & Baseline MLP-32 & $0.4987 \pm 0.0398$ & $0.4980 \pm 0.0394$ & 15/0/0 & 0.0001$^{***}$ \\
+ & MagnitudePruningMLP (Iso-Links) & $0.5303 \pm 0.0306$ & $0.5294 \pm 0.0304$ & 15/0/0 & 0.0001$^{***}$ \\
+\midrule
+\multirow{4}{*}{\textbf{Iris (4D)}} & \textbf{OptimalCrossTowerAGNN (Ours)} & \textbf{$0.9222 \pm 0.0290$} & $0.9214 \pm 0.0294$ & --- & --- \\
+ & Cascade-Correlation \cite{fahlman1990} & $0.9333 \pm 0.0344$ & $0.9330 \pm 0.0347$ & 4/2/9 & 0.2597 \\
+ & Baseline MLP-32 & $0.8778 \pm 0.0497$ & $0.8762 \pm 0.0500$ & 12/2/1 & 0.0102$^{*}$ \\
+ & MagnitudePruningMLP (Iso-Links) & $0.3733 \pm 0.0809$ & $0.2196 \pm 0.1065$ & 15/0/0 & 0.0001$^{***}$ \\
+\midrule
+\multirow{4}{*}{\textbf{Breast Cancer (30D)}} & \textbf{OptimalCrossTowerAGNN (Ours)} & \textbf{$0.9532 \pm 0.0247$} & $0.9494 \pm 0.0271$ & --- & --- \\
+ & Cascade-Correlation \cite{fahlman1990} & $0.9737 \pm 0.0154$ & $0.9718 \pm 0.0164$ & 1/2/12 & 0.0084$^{**}$ \\
+ & Baseline MLP-32 & $0.9754 \pm 0.0116$ & $0.9735 \pm 0.0125$ & 1/3/11 & 0.0028$^{**}$ \\
+ & MagnitudePruningMLP (Iso-Links) & $0.8766 \pm 0.0747$ & $0.8649 \pm 0.0850$ & 12/1/2 & 0.0039$^{**}$ \\
+\midrule
+\multirow{4}{*}{\textbf{Wine (13D)}} & \textbf{OptimalCrossTowerAGNN (Ours)} & \textbf{$0.9630 \pm 0.0346$} & $0.9631 \pm 0.0347$ & --- & --- \\
+ & Cascade-Correlation \cite{fahlman1990} & $0.9704 \pm 0.0277$ & $0.9704 \pm 0.0278$ & 4/4/7 & 0.5211 \\
+ & Baseline MLP-32 & $0.9667 \pm 0.0272$ & $0.9662 \pm 0.0278$ & 6/2/7 & 0.7992 \\
+ & MagnitudePruningMLP (Iso-Links) & $0.6000 \pm 0.1861$ & $0.4837 \pm 0.2549$ & 14/0/1 & 0.0001$^{***}$ \\
+\midrule
+\multirow{4}{*}{\textbf{UCI Digits (64D)}} & \textbf{OptimalCrossTowerAGNN (Ours)} & \textbf{$0.9096 \pm 0.0132$} & $0.9097 \pm 0.0131$ & --- & --- \\
+ & Cascade-Correlation \cite{fahlman1990} & $0.9387 \pm 0.0071$ & $0.9385 \pm 0.0072$ & 0/1/14 & 0.0010$^{***}$ \\
+ & Baseline MLP-32 & $0.9724 \pm 0.0085$ & $0.9723 \pm 0.0086$ & 0/0/15 & 0.0001$^{***}$ \\
+ & MagnitudePruningMLP (Iso-Links) & $0.8270 \pm 0.0546$ & $0.8253 \pm 0.0565$ & 14/0/1 & 0.0002$^{***}$ \\
+\midrule
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TABLE 2: STRUCTURAL SPARSITY, ACTIVE CONNECTIONS & LATENCY
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{table*}[t]
+\centering
+\caption{Structural complexity, active connections, cross-tower bridges, parameter footprint (Bytes, float64), and inference latency across 15 splits.}
+\label{tab:hardware_efficiency}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Dataset} & \textbf{Method} & \textbf{Active Links} & \textbf{Bridges} & \textbf{Size (Bytes)} & \textbf{Train (s)} & \textbf{Infer (ms)} \\
+\midrule
+\multirow{4}{*}{\textbf{Two Spirals (32D)}} & \textbf{OptimalCrossTowerAGNN (Ours)} & 79.3 & 15.5 & 781 & 45.78 & 0.669 \\
+ & Cascade-Correlation \cite{fahlman1990} & 829.0 & 0.0 & 6792 & 1.34 & 0.610 \\
+ & Baseline MLP-32 & 1088.0 & 0.0 & 8976 & 1.07 & 0.299 \\
+ & MagnitudePruningMLP (Iso-Links) & 79.3 & 0.0 & 906 & 1.34 & 0.263 \\
+\midrule
+\multirow{4}{*}{\textbf{Iris (4D)}} & \textbf{OptimalCrossTowerAGNN (Ours)} & 19.1 & 0.7 & 193 & 1.31 & 0.493 \\
+ & Cascade-Correlation \cite{fahlman1990} & 267.9 & 0.0 & 2303 & 1.39 & 0.887 \\
+ & Baseline MLP-32 & 224.0 & 0.0 & 2072 & 0.40 & 0.245 \\
+ & MagnitudePruningMLP (Iso-Links) & 19.1 & 0.0 & 433 & 0.48 & 0.298 \\
+\midrule
+\multirow{4}{*}{\textbf{Breast Cancer (30D)}} & \textbf{OptimalCrossTowerAGNN (Ours)} & 21.3 & 0.0 & 189 & 2.05 & 0.370 \\
+ & Cascade-Correlation \cite{fahlman1990} & 283.4 & 0.0 & 2334 & 0.97 & 0.613 \\
+ & Baseline MLP-32 & 1024.0 & 0.0 & 8464 & 1.79 & 0.502 \\
+ & MagnitudePruningMLP (Iso-Links) & 21.3 & 0.0 & 442 & 2.25 & 0.525 \\
+\midrule
+\multirow{4}{*}{\textbf{Wine (13D)}} & \textbf{OptimalCrossTowerAGNN (Ours)} & 18.9 & 0.0 & 175 & 0.36 & 0.306 \\
+ & Cascade-Correlation \cite{fahlman1990} & 79.2 & 0.0 & 677 & 0.24 & 0.353 \\
+ & Baseline MLP-32 & 512.0 & 0.0 & 4376 & 0.54 & 0.280 \\
+ & MagnitudePruningMLP (Iso-Links) & 18.9 & 0.0 & 431 & 0.64 & 0.265 \\
+\midrule
+\multirow{4}{*}{\textbf{UCI Digits (64D)}} & \textbf{OptimalCrossTowerAGNN (Ours)} & 128.5 & 0.7 & 1124 & 19.14 & 0.770 \\
+ & Cascade-Correlation \cite{fahlman1990} & 714.0 & 0.0 & 5800 & 1.18 & 0.791 \\
+ & Baseline MLP-32 & 2368.0 & 0.0 & 19280 & 5.40 & 1.750 \\
+ & MagnitudePruningMLP (Iso-Links) & 128.5 & 0.0 & 1364 & 6.68 & 1.410 \\
+\midrule
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TABLE 3: PRE-PRUNING VS POST-PRUNING STRUCTURAL PROFILE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{table}[t]
+\centering
+\caption{Constructive sparsity of \texttt{OptimalCrossTowerAGNN} before and after final magnitude cleanup relative to dense MLP-32.}
+\label{tab:pre_post_pruning}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Dataset} & \textbf{Dense MLP Links} & \textbf{Pre-Prune Links} & \textbf{Post-Prune Links} & \textbf{Compression} \\
+\midrule
+\textbf{Two Spirals (32D)} & 1088 & 86.0 & 79.3 & $\mathbf{13.7\times}$ \\
+\textbf{Iris (4D)} & 224 & 26.2 & 19.1 & $\mathbf{11.7\times}$ \\
+\textbf{Breast Cancer (30D)} & 1024 & 37.3 & 21.3 & $\mathbf{48.2\times}$ \\
+\textbf{Wine (13D)} & 512 & 39.0 & 18.9 & $\mathbf{27.1\times}$ \\
+\textbf{UCI Digits (64D)} & 2368 & 277.0 & 128.5 & $\mathbf{18.4\times}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TABLE 4: ABLATION STUDY (CARDINALITY OPTIMIZER & RESIDUAL SIGNAL)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{table*}[t]
+\centering
+\caption{Ablation study on connection-cardinality selection and residual formulations across 15 stratified splits ($\text{Mean} \pm \text{Std}$).}
+\label{tab:ablation_study}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Dataset} & \textbf{Variant} & \textbf{Test Accuracy} & \textbf{Macro-F1} & \textbf{Active Links} & \textbf{W / T / L} & \textbf{Wilcoxon $p$-val} \\
+\midrule
+\multirow{2}{*}{\textbf{Two Spirals (32D)}} & \textbf{Hybrid Golden + Prob. Gap (Ours)} & \textbf{$0.8803 \pm 0.0993$} & $0.8794 \pm 0.1008$ & 79.3 & --- & --- \\
+ & Orthogonal Matching Pursuit (OMP) & $0.8767 \pm 0.1002$ & $0.8756 \pm 0.1021$ & 77.8 & 7/3/5 & 0.9374 \\
+\midrule
+\multirow{3}{*}{\textbf{UCI Digits (64D)}} & \textbf{Hybrid Golden + Prob. Gap (Ours)} & \textbf{$0.9096 \pm 0.0132$} & $0.9097 \pm 0.0131$ & 128.5 & --- & --- \\
+ & Orthogonal Matching Pursuit (OMP) & $0.9115 \pm 0.0124$ & $0.9114 \pm 0.0121$ & 127.9 & 3/7/5 & 0.6740 \\
+ & Hybrid Golden + Margin Residual & $0.9157 \pm 0.0139$ & $0.9159 \pm 0.0137$ & 131.1 & 1/8/6 & 0.0418$^{*}$ \\
+\midrule
+\bottomrule
+\end{tabular}}
+\end{table*}

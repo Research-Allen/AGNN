@@ -1,0 +1,20 @@
+Split  1/15 | Full: Acc=0.9306 (Links=166, Br=0) | NoBr: Acc=0.9306 (Links=166, Br=0)
+Split  2/15 | Full: Acc=0.9417 (Links=171, Br=0) | NoBr: Acc=0.9417 (Links=171, Br=0)
+Split  3/15 | Full: Acc=0.9667 (Links=170, Br=0) | NoBr: Acc=0.9667 (Links=170, Br=0)
+Split  4/15 | Full: Acc=0.9361 (Links=178, Br=0) | NoBr: Acc=0.9361 (Links=178, Br=0)
+Split  5/15 | Full: Acc=0.9528 (Links=148, Br=0) | NoBr: Acc=0.9528 (Links=148, Br=0)
+Split  6/15 | Full: Acc=0.8833 (Links=166, Br=0) | NoBr: Acc=0.8833 (Links=166, Br=0)
+Split  7/15 | Full: Acc=0.9556 (Links=162, Br=0) | NoBr: Acc=0.9556 (Links=162, Br=0)
+Split  8/15 | Full: Acc=0.9500 (Links=193, Br=0) | NoBr: Acc=0.9500 (Links=193, Br=0)
+Split  9/15 | Full: Acc=0.9250 (Links=161, Br=0) | NoBr: Acc=0.9250 (Links=161, Br=0)
+Split 10/15 | Full: Acc=0.9361 (Links=170, Br=0) | NoBr: Acc=0.9361 (Links=170, Br=0)
+Split 11/15 | Full: Acc=0.9333 (Links=178, Br=0) | NoBr: Acc=0.9333 (Links=178, Br=0)
+Split 12/15 | Full: Acc=0.9361 (Links=199, Br=0) | NoBr: Acc=0.9361 (Links=199, Br=0)
+Split 13/15 | Full: Acc=0.9444 (Links=155, Br=0) | NoBr: Acc=0.9444 (Links=155, Br=0)
+Split 14/15 | Full: Acc=0.9306 (Links=174, Br=0) | NoBr: Acc=0.9306 (Links=174, Br=0)
+Split 15/15 | Full: Acc=0.9417 (Links=165, Br=0) | NoBr: Acc=0.9417 (Links=165, Br=0)
+
+=== Bridge Ablation Summary: UCI Digits (max_axes=56, 15 splits) ===
+Full AGNN (Bridges ON)  : Acc=0.9376±0.0180 | Macro-F1=0.9376±0.0179 | Links=170.4 | Bridges=0.0
+No Bridges (Bridges OFF): Acc=0.9376±0.0180 | Macro-F1=0.9376±0.0179 | Links=170.4 | Bridges=0.0
+W/T/L = 0/15/0 | Paired t-test p = nan | Wilcoxon p = 1.0000e+00

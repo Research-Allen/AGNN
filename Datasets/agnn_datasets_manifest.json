@@ -1,0 +1,62 @@
+{
+  "two_spirals_32d": {
+    "rows": 1000,
+    "features": 32,
+    "classes": [
+      0,
+      1
+    ],
+    "csv_file": "agnn_datasets/two_spirals_32d.csv",
+    "npz_file": "agnn_datasets/two_spirals_32d.npz"
+  },
+  "iris_4d": {
+    "rows": 150,
+    "features": 4,
+    "classes": [
+      0,
+      1,
+      2
+    ],
+    "csv_file": "agnn_datasets/iris_4d.csv",
+    "npz_file": "agnn_datasets/iris_4d.npz"
+  },
+  "breast_cancer_30d": {
+    "rows": 569,
+    "features": 30,
+    "classes": [
+      0,
+      1
+    ],
+    "csv_file": "agnn_datasets/breast_cancer_30d.csv",
+    "npz_file": "agnn_datasets/breast_cancer_30d.npz"
+  },
+  "wine_13d": {
+    "rows": 178,
+    "features": 13,
+    "classes": [
+      0,
+      1,
+      2
+    ],
+    "csv_file": "agnn_datasets/wine_13d.csv",
+    "npz_file": "agnn_datasets/wine_13d.npz"
+  },
+  "uci_digits_64d": {
+    "rows": 1797,
+    "features": 64,
+    "classes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "csv_file": "agnn_datasets/uci_digits_64d.csv",
+    "npz_file": "agnn_datasets/uci_digits_64d.npz"
+  }
+}

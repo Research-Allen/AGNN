@@ -1,0 +1,54 @@
+[Two Spirals (32D)] split 1/15  regional=0.9250  classic=0.9200  random=0.9700
+[Two Spirals (32D)] split 2/15  regional=0.9150  classic=0.7250  random=0.8250
+[Two Spirals (32D)] split 3/15  regional=0.8150  classic=0.7900  random=0.8750
+[Two Spirals (32D)] split 4/15  regional=0.9750  classic=0.9250  random=0.9650
+[Two Spirals (32D)] split 5/15  regional=0.8000  classic=0.8900  random=0.9100
+[Two Spirals (32D)] split 6/15  regional=0.9100  classic=0.9650  random=0.9500
+[Two Spirals (32D)] split 7/15  regional=0.9600  classic=0.9550  random=0.9600
+[Two Spirals (32D)] split 8/15  regional=0.6550  classic=0.9500  random=0.9500
+[Two Spirals (32D)] split 9/15  regional=0.9550  classic=0.7750  random=0.8350
+[Two Spirals (32D)] split 10/15  regional=0.9200  classic=0.8850  random=0.9500
+[Two Spirals (32D)] split 11/15  regional=0.9250  classic=0.9500  random=0.9550
+[Two Spirals (32D)] split 12/15  regional=0.6650  classic=0.9000  random=0.8550
+[Two Spirals (32D)] split 13/15  regional=0.9650  classic=0.8800  random=0.8900
+[Two Spirals (32D)] split 14/15  regional=0.8750  classic=0.8800  random=0.7600
+[Two Spirals (32D)] split 15/15  regional=0.9450  classic=0.9500  random=0.9650
+[UCI Digits (56 axes)] split 1/15  regional=0.9306  classic=0.9306  random=0.9306
+[UCI Digits (56 axes)] split 2/15  regional=0.9417  classic=0.9417  random=0.9417
+[UCI Digits (56 axes)] split 3/15  regional=0.9667  classic=0.9667  random=0.9667
+[UCI Digits (56 axes)] split 4/15  regional=0.9361  classic=0.9250  random=0.9361
+[UCI Digits (56 axes)] split 5/15  regional=0.9528  classic=0.9528  random=0.9528
+[UCI Digits (56 axes)] split 6/15  regional=0.8833  classic=0.8833  random=0.8833
+[UCI Digits (56 axes)] split 7/15  regional=0.9556  classic=0.9556  random=0.9556
+[UCI Digits (56 axes)] split 8/15  regional=0.9500  classic=0.9500  random=0.9500
+[UCI Digits (56 axes)] split 9/15  regional=0.9250  classic=0.9250  random=0.9250
+[UCI Digits (56 axes)] split 10/15  regional=0.9361  classic=0.9361  random=0.9361
+[UCI Digits (56 axes)] split 11/15  regional=0.9333  classic=0.9333  random=0.9333
+[UCI Digits (56 axes)] split 12/15  regional=0.9361  classic=0.9361  random=0.9361
+[UCI Digits (56 axes)] split 13/15  regional=0.9444  classic=0.9444  random=0.9444
+[UCI Digits (56 axes)] split 14/15  regional=0.9306  classic=0.9306  random=0.9306
+[UCI Digits (56 axes)] split 15/15  regional=0.9417  classic=0.9417  random=0.9417
+
+======================================================================================
+Two Spirals (32D)
+======================================================================================
+Policy          Acc (mean±std)      F1                  Links       Units     Train,s 
+Regional AGNN   0.8803±0.0993    0.8794±0.1008    79.3        16.3      68.4    
+Classic growth  0.8893±0.0700    0.8886±0.0709    81.0        16.7      264.2   
+Random growth   0.9077±0.0627    0.9073±0.0631    91.8        19.8      91.9    
+
+Paired Wilcoxon (accuracy), regional vs:
+  vs Classic growth  W/T/L = 8/0/7   p = 1.0000   Δacc = -0.0090
+  vs Random growth   W/T/L = 5/1/9   p = 0.4702   Δacc = -0.0273
+
+======================================================================================
+UCI Digits (56 axes)
+======================================================================================
+Policy          Acc (mean±std)      F1                  Links       Units     Train,s 
+Regional AGNN   0.9376±0.0180    0.9376±0.0179    170.4       0.2       1.7     
+Classic growth  0.9369±0.0183    0.9369±0.0182    169.7       0.2       1.7     
+Random growth   0.9376±0.0180    0.9376±0.0179    170.4       0.2       1.7     
+
+Paired Wilcoxon (accuracy), regional vs:
+  vs Classic growth  W/T/L = 1/14/0   p = 0.3173   Δacc = +0.0007
+  vs Random growth   W/T/L = 0/15/0   p = 1.0000   Δacc = +0.0000

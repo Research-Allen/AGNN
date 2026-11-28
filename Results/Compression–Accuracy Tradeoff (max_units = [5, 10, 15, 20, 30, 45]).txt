@@ -1,0 +1,10 @@
+
+=== Search Strategy Ablation: Two Spirals (32D) (15 splits) ===
+Hybrid Golden (Ours)     | Acc=0.8803±0.0993 | Macro-F1=0.8794±0.1008 | Links=79.3 | SearchTime=29.19 ms | ---
+OMP (Greedy Orthogonal)  | Acc=0.8703±0.0959 | Macro-F1=0.8691±0.0979 | Links=76.9 | SearchTime=46.47 ms | W/T/L=9/2/4, Wilcoxon p=1.4112e-01
+Exhaustive Search        | Acc=0.8803±0.0993 | Macro-F1=0.8794±0.1008 | Links=79.3 | SearchTime=26.06 ms | W/T/L=0/15/0, Wilcoxon p=1.0000e+00
+
+=== Search Strategy Ablation: UCI Digits (64D) (15 splits) ===
+Hybrid Golden (Ours)     | Acc=0.9376±0.0180 | Macro-F1=0.9376±0.0179 | Links=170.4 | SearchTime=0.00 ms | ---
+OMP (Greedy Orthogonal)  | Acc=0.9376±0.0180 | Macro-F1=0.9376±0.0179 | Links=170.4 | SearchTime=0.00 ms | W/T/L=0/15/0, Wilcoxon p=1.0000e+00
+Exhaustive Search        | Acc=0.9376±0.0180 | Macro-F1=0.9376±0.0179 | Links=170.4 | SearchTime=0.00 ms | W/T/L=0/15/0, Wilcoxon p=1.0000e+00

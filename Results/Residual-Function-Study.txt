@@ -1,0 +1,15 @@
+
+=== Residual Function Study: Two Spirals (32D) (15 splits) ===
+Probability Gap (1 - p)   | Acc=0.8803±0.0993 | Macro-F1=0.8794±0.1008 | Units=16.3 | Links=79.3 | ---
+Margin (p_best - p_true)  | Acc=0.8583±0.0718 | Macro-F1=0.8577±0.0727 | Units=12.4 | Links=64.8 | W/T/L=10/1/4, Wilcoxon p=9.6033e-02
+Cross-Entropy (-log p)    | Acc=0.8640±0.0923 | Macro-F1=0.8629±0.0939 | Units=14.8 | Links=73.8 | W/T/L=9/2/4, Wilcoxon p=1.8397e-01
+
+=== Residual Function Study: Wine (13D) (15 splits) ===
+Probability Gap (1 - p)   | Acc=0.9630±0.0346 | Macro-F1=0.9631±0.0347 | Units=0.0 | Links=18.9 | ---
+Margin (p_best - p_true)  | Acc=0.9630±0.0346 | Macro-F1=0.9631±0.0347 | Units=0.0 | Links=18.9 | W/T/L=0/15/0, Wilcoxon p=1.0000e+00
+Cross-Entropy (-log p)    | Acc=0.9630±0.0346 | Macro-F1=0.9631±0.0347 | Units=0.0 | Links=18.9 | W/T/L=0/15/0, Wilcoxon p=1.0000e+00
+
+=== Residual Function Study: UCI Digits (64D) (15 splits) ===
+Probability Gap (1 - p)   | Acc=0.9376±0.0180 | Macro-F1=0.9376±0.0179 | Units=0.2 | Links=170.4 | ---
+Margin (p_best - p_true)  | Acc=0.9398±0.0138 | Macro-F1=0.9398±0.0137 | Units=0.0 | Links=170.0 | W/T/L=0/12/3, Wilcoxon p=1.0881e-01
+Cross-Entropy (-log p)    | Acc=0.9389±0.0143 | Macro-F1=0.9389±0.0142 | Units=0.1 | Links=169.1 | W/T/L=1/12/2, Wilcoxon p=5.9298e-01

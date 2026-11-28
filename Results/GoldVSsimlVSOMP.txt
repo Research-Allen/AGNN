@@ -1,0 +1,41 @@
+===============================================================================================
+CARDINALITY OPTIMIZER COMPARISON: GOLDEN SECTION vs SIMPLEX vs OMP
+===============================================================================================
+
+--- Two Spirals (32D) ---
+hybrid_golden   | Acc=0.8803 ± 0.0993 | F1=0.8794 | Links= 79.3 | Bytes= 781 | SelTime= 16.51 ms
+nelder_mead     | Acc=0.8787 ± 0.0987 | F1=0.8777 | Links= 79.7 | Bytes= 785 | SelTime= 14.35 ms
+lp_simplex      | Acc=0.8703 ± 0.0972 | F1=0.8690 | Links= 76.8 | Bytes= 754 | SelTime= 37.33 ms
+omp             | Acc=0.8767 ± 0.1002 | F1=0.8756 | Links= 77.8 | Bytes= 766 | SelTime=  6.52 ms
+
+--- UCI Digits (64D) ---
+hybrid_golden   | Acc=0.9352 ± 0.0115 | F1=0.9351 | Links=170.6 | Bytes=1447 | SelTime=  0.26 ms
+nelder_mead     | Acc=0.9357 ± 0.0125 | F1=0.9357 | Links=170.3 | Bytes=1445 | SelTime=  0.36 ms
+lp_simplex      | Acc=0.9343 ± 0.0106 | F1=0.9342 | Links=168.3 | Bytes=1429 | SelTime=  0.28 ms
+omp             | Acc=0.9354 ± 0.0118 | F1=0.9353 | Links=168.7 | Bytes=1433 | SelTime=  2.92 ms
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% LATEX TABLE: CARDINALITY OPTIMIZER COMPARISON (GOLDEN vs SIMPLEX)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{table*}[t]
+\centering
+\caption{Comparison of synaptic cardinality optimization strategies across 15 stratified splits ($\text{Mean} \pm \text{Std}$).}
+\label{tab:optimizer_simplex_ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Dataset} & \textbf{Selection Optimizer} & \textbf{Test Accuracy} & \textbf{Macro-F1} & \textbf{Active Links} & \textbf{Select (ms)} & \textbf{W / T / L} & \textbf{Wilcoxon $p$-val} \\
+\midrule
+\multirow{4}{*}{\textbf{Two Spirals (32D)}} & \textbf{Hybrid Golden Search (Ours)} & \textbf{$0.8803 \pm 0.0993$} & $0.8794 \pm 0.1008$ & 79.3 & 16.51 & --- & --- \\
+ & Nelder--Mead Simplex & $0.8787 \pm 0.0987$ & $0.8777 \pm 0.1003$ & 79.7 & 14.35 & 4/11/0 & 0.0656 \\
+ & LP Simplex ($\ell_1$ Basis Pursuit) & $0.8703 \pm 0.0972$ & $0.8690 \pm 0.0993$ & 76.8 & 37.33 & 7/4/4 & 0.3063 \\
+ & Orthogonal Matching Pursuit (OMP) & $0.8767 \pm 0.1002$ & $0.8756 \pm 0.1021$ & 77.8 & 6.52 & 7/3/5 & 0.9374 \\
+\midrule
+\multirow{4}{*}{\textbf{UCI Digits (64D)}} & \textbf{Hybrid Golden Search (Ours)} & \textbf{$0.9352 \pm 0.0115$} & $0.9351 \pm 0.0113$ & 170.6 & 0.26 & --- & --- \\
+ & Nelder--Mead Simplex & $0.9357 \pm 0.0125$ & $0.9357 \pm 0.0123$ & 170.3 & 0.36 & 0/14/1 & 0.3173 \\
+ & LP Simplex ($\ell_1$ Basis Pursuit) & $0.9343 \pm 0.0106$ & $0.9342 \pm 0.0104$ & 168.3 & 0.28 & 1/14/0 & 0.3173 \\
+ & Orthogonal Matching Pursuit (OMP) & $0.9354 \pm 0.0118$ & $0.9353 \pm 0.0116$ & 168.7 & 2.92 & 0/14/1 & 0.3173 \\
+\midrule
+\bottomrule
+\end{tabular}}
+\end{table*}
