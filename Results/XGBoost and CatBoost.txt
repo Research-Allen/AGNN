@@ -1,0 +1,30 @@
+================================================================================================
+BENCHMARK: OptimalCrossTowerAGNN vs. XGBoost & Boosting Baselines (15 SPLITS)
+================================================================================================
+
+--- Two Spirals (32D) ---
+OptimalCrossTowerAGNN | Acc=0.8993±0.0889 [0.8544,0.9443] | F1=0.8992±0.0891 | Train=142.77s | Infer=1.320ms
+XGBoost (100 trees)   | Acc=0.9250±0.0128 [0.9185,0.9315] | F1=0.9250±0.0128 | Size=134076B | Train=0.24s | Infer=3.432ms | WTL=9/0/6 | p=0.6387
+HistGBDT (150 iters)  | Acc=0.9327±0.0128 [0.9262,0.9391] | F1=0.9326±0.0128 | Size=225858B | Train=0.38s | Infer=4.839ms | WTL=6/0/9 | p=0.2524
+
+--- Iris (4D) ---
+OptimalCrossTowerAGNN | Acc=0.9378±0.0700 [0.9024,0.9732] | F1=0.9376±0.0701 | Train=0.30s | Infer=0.081ms
+XGBoost (100 trees)   | Acc=0.9489±0.0248 [0.9364,0.9614] | F1=0.9485±0.0252 | Size=251458B | Train=0.02s | Infer=1.112ms | WTL=6/3/6 | p=0.7731
+HistGBDT (150 iters)  | Acc=0.9556±0.0300 [0.9404,0.9707] | F1=0.9552±0.0304 | Size=205828B | Train=0.09s | Infer=3.261ms | WTL=4/4/7 | p=0.3529
+
+--- Breast Cancer (30D) ---
+OptimalCrossTowerAGNN | Acc=0.9626±0.0266 [0.9491,0.9760] | F1=0.9594±0.0295 | Train=0.56s | Infer=0.076ms
+XGBoost (100 trees)   | Acc=0.9690±0.0119 [0.9630,0.9750] | F1=0.9667±0.0128 | Size=101296B | Train=0.05s | Infer=1.145ms | WTL=5/5/5 | p=0.8756
+HistGBDT (150 iters)  | Acc=0.9702±0.0132 [0.9635,0.9768] | F1=0.9678±0.0143 | Size=237651B | Train=0.13s | Infer=1.558ms | WTL=6/4/5 | p=0.5019
+
+--- Wine (13D) ---
+OptimalCrossTowerAGNN | Acc=0.9685±0.0254 [0.9556,0.9814] | F1=0.9694±0.0244 | Train=0.08s | Infer=0.056ms
+XGBoost (100 trees)   | Acc=0.9870±0.0143 [0.9798,0.9943] | F1=0.9875±0.0139 | Size=249644B | Train=0.02s | Infer=1.041ms | WTL=0/7/8 | p=0.0067
+HistGBDT (150 iters)  | Acc=0.9815±0.0250 [0.9688,0.9941] | F1=0.9820±0.0245 | Size=212163B | Train=0.10s | Infer=3.432ms | WTL=2/5/8 | p=0.1381
+
+--- UCI Digits (64D) ---
+OptimalCrossTowerAGNN | Acc=0.9131±0.0074 [0.9094,0.9169] | F1=0.9131±0.0076 | Train=5.30s | Infer=0.256ms
+XGBoost (100 trees)   | Acc=0.9681±0.0059 [0.9651,0.9711] | F1=0.9682±0.0059 | Size=1160526B | Train=0.34s | Infer=5.468ms | WTL=0/0/15 | p=0.0001
+HistGBDT (150 iters)  | Acc=0.9722±0.0073 [0.9685,0.9759] | F1=0.9723±0.0073 | Size=1467412B | Train=1.33s | Infer=17.981ms | WTL=0/0/15 | p=0.0001
+
+[OK] Saved gbdt_comparison_report.txt

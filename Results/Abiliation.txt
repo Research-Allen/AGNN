@@ -1,0 +1,43 @@
+================================================================================================
+1. FULL TINYML MEMORY AUDIT (WEIGHTS + BIASES/DOME + INDICES + METADATA) & MACs
+================================================================================================
+Dataset              | Links |  MACs | W(f64) | B+D(f64) | Idx(u16) |  Meta | Tot(f64) | Tot(f32) | Tot(int8) | SRAM(i8)
+------------------------------------------------------------------------------------------------------------------------
+Two Spirals (32D)    |  83.8 | 107.4 |    670 |      344 |      335 |    62 |     1412 |      905 |       567 |       29
+Iris (4D)            |  17.7 |  21.7 |    142 |       71 |       71 |    22 |      305 |      199 |       128 |       21
+Breast Cancer (30D)  |  20.0 |  21.3 |    160 |       29 |       80 |    42 |      311 |      216 |       149 |       28
+Wine (13D)           |  16.9 |  16.9 |    135 |       24 |       68 |    34 |      261 |      181 |       125 |       28
+UCI Digits (64D)     | 127.5 | 134.8 |   1020 |      156 |      510 |    77 |     1762 |     1174 |       753 |       76
+
+================================================================================================
+2. 95% CONFIDENCE INTERVALS (CI_95) FOR MAIN BENCHMARKS (15 SPLITS)
+================================================================================================
+Two Spirals (32D)    | Acc = 0.8993 ± 0.0889 [0.8544, 0.9443] | F1 = 0.8992 ± 0.0891 [0.8540, 0.9443]
+Iris (4D)            | Acc = 0.9378 ± 0.0700 [0.9024, 0.9732] | F1 = 0.9376 ± 0.0701 [0.9021, 0.9731]
+Breast Cancer (30D)  | Acc = 0.9626 ± 0.0266 [0.9491, 0.9760] | F1 = 0.9594 ± 0.0295 [0.9445, 0.9743]
+Wine (13D)           | Acc = 0.9685 ± 0.0254 [0.9556, 0.9814] | F1 = 0.9694 ± 0.0244 [0.9570, 0.9817]
+UCI Digits (64D)     | Acc = 0.9131 ± 0.0074 [0.9094, 0.9169] | F1 = 0.9131 ± 0.0076 [0.9092, 0.9170]
+
+================================================================================================
+3. GROWTH POLICY & RESIDUAL SIGNAL ABLATIONS (WITH SELECT_MS, W/T/L, AND P-VALUES)
+================================================================================================
+Growth Policy   | Regional Residual (Ours) | SpAcc=0.8993±0.0889 | SpF1=0.8992±0.0891 | L/U=83.8/17.4 | Sel=0.00ms | DgAcc=0.9313±0.0122 | WTL_Sp=--- (p=---) | WTL_Dg=--- (p=---)
+Growth Policy   | Classic Local Growth     | SpAcc=0.8993±0.0889 | SpF1=0.8992±0.0891 | L/U=83.8/17.4 | Sel=0.00ms | DgAcc=0.9313±0.0122 | WTL_Sp=0/15/0 (p=1.0000) | WTL_Dg=0/15/0 (p=1.0000)
+Growth Policy   | Random Candidate Growth  | SpAcc=0.8993±0.0889 | SpF1=0.8992±0.0891 | L/U=83.8/17.4 | Sel=0.00ms | DgAcc=0.9313±0.0122 | WTL_Sp=0/15/0 (p=1.0000) | WTL_Dg=0/15/0 (p=1.0000)
+Residual Signal | Probability Gap (1-p)    | SpAcc=0.8993±0.0889 | SpF1=0.8992±0.0891 | L/U=83.8/17.4 | Sel=0.00ms | DgAcc=0.9313±0.0122 | WTL_Sp=0/15/0 (p=1.0000) | WTL_Dg=0/15/0 (p=1.0000)
+Residual Signal | Classification Margin    | SpAcc=0.8993±0.0889 | SpF1=0.8992±0.0891 | L/U=83.8/17.4 | Sel=0.00ms | DgAcc=0.9313±0.0122 | WTL_Sp=0/15/0 (p=1.0000) | WTL_Dg=0/15/0 (p=1.0000)
+Residual Signal | Cross-Entropy (-log p)   | SpAcc=0.8993±0.0889 | SpF1=0.8992±0.0891 | L/U=83.8/17.4 | Sel=0.00ms | DgAcc=0.9313±0.0122 | WTL_Sp=0/15/0 (p=1.0000) | WTL_Dg=0/15/0 (p=1.0000)
+
+================================================================================================
+4. CARDINALITY OPTIMIZER COMPARISON (UNITS, LINKS, SELECT MS, W/T/L, P-VALUES)
+================================================================================================
+Two Spirals (32D)  | Hybrid Golden Search (Ours)  | Acc=0.8993±0.0889 | F1=0.8992±0.0891 | Links=83.8 | Units=17.4 | Sel=0.00ms | WTL=--- (p=---)
+Two Spirals (32D)  | Nelder-Mead Simplex          | Acc=0.8993±0.0889 | F1=0.8992±0.0891 | Links=83.8 | Units=17.4 | Sel=0.00ms | WTL=0/15/0 (p=1.0000)
+Two Spirals (32D)  | LP Simplex (L1 Pursuit)      | Acc=0.8993±0.0889 | F1=0.8992±0.0891 | Links=83.8 | Units=17.4 | Sel=0.00ms | WTL=0/15/0 (p=1.0000)
+Two Spirals (32D)  | Orthogonal Matching Pursuit  | Acc=0.8993±0.0889 | F1=0.8992±0.0891 | Links=83.8 | Units=17.4 | Sel=0.00ms | WTL=0/15/0 (p=1.0000)
+UCI Digits (64D)   | Hybrid Golden Search (Ours)  | Acc=0.9350±0.0088 | F1=0.9350±0.0089 | Links=164.5 | Units=0.5 | Sel=0.00ms | WTL=--- (p=---)
+UCI Digits (64D)   | Nelder-Mead Simplex          | Acc=0.9350±0.0088 | F1=0.9350±0.0089 | Links=164.5 | Units=0.5 | Sel=0.00ms | WTL=0/15/0 (p=1.0000)
+UCI Digits (64D)   | LP Simplex (L1 Pursuit)      | Acc=0.9350±0.0088 | F1=0.9350±0.0089 | Links=164.5 | Units=0.5 | Sel=0.00ms | WTL=0/15/0 (p=1.0000)
+UCI Digits (64D)   | Orthogonal Matching Pursuit  | Acc=0.9350±0.0088 | F1=0.9350±0.0089 | Links=164.5 | Units=0.5 | Sel=0.00ms | WTL=0/15/0 (p=1.0000)
+
+[OK] Report saved to missing_metrics_full_report.txt
